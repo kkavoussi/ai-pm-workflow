@@ -4,7 +4,7 @@ Don't implement everything at once. The right amount of infrastructure is the mi
 
 ---
 
-## Stage 1: Solo, Early Project (Week 1–4)
+## Stage 1: Solo, Early Project
 
 You're exploring, the scope isn't fully defined yet, and you need Claude to be useful immediately without overhead.
 
@@ -34,7 +34,7 @@ Your project `CLAUDE.md`. Every mistake Claude makes due to missing context → 
 
 ---
 
-## Stage 2: Active Development (Month 1–3)
+## Stage 2: Active Development
 
 You're building steadily, the architecture is taking shape, and the cost of lost context between sessions is rising.
 
@@ -74,7 +74,7 @@ If you hit context limits mid-session and clear the conversation, add `/checkpoi
 
 ---
 
-## Stage 3: Pre-Revenue / First External Users (Month 3–6)
+## Stage 3: Pre-Revenue / First External Users
 
 You're shipping to real users. The cost of a bad deploy is no longer just your own time.
 
@@ -120,7 +120,7 @@ Instructs Claude to run a web search before dismissing a finding or accepting a 
 
 ---
 
-## Stage 4: Team / Multi-Developer (Month 6+)
+## Stage 4: Team / Multi-Developer 
 
 You have collaborators — human or AI — and need consistent rules across all of them.
 
