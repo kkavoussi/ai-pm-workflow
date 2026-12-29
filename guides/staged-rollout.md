@@ -16,39 +16,30 @@ Your identity, your role, your commit convention, any universal env notes (Pytho
 **Project `CLAUDE.md`**
 Start minimal: product overview, stack, one or two deployment URLs, and local dev commands. Add a rule every time Claude makes a mistake. After a few sessions you'll have something genuinely valuable.
 
-**`/start-session` command**
-Even a basic version — point it at whatever notes you have and have it summarize before asking what you're working on. The cold-start problem is real and this solves it immediately.
+**`/start-session` and `/end-of-session` commands**
+Set both up from day one. The documentation loop should start running from your first real session — the Tech Spec, Tracker, and Reboot Context that `/end-of-session` creates will be thin at first, but they're the foundation that compounds over time. Every session adds to them automatically; you'll be glad they exist by session five.
 
 **Secure API key storage**
 `~/.api_keys` with `chmod 600` from day one. Never put keys in shell config or commit them.
 
 ### Skip for now
-- `/end-of-session` command (do it manually until you know what you need)
-- Formal document structure (Tech Spec, Tracker, Reboot Context)
 - Plugins and hooks
 - ADRs
 - MCP servers beyond basic GitHub
 
 ### What matters most at this stage
-Your project `CLAUDE.md`. Every mistake Claude makes due to missing context → add a rule. After five sessions you'll have something that meaningfully reduces rework.
+Your project `CLAUDE.md` and getting the session loop running. Every mistake Claude makes due to missing context → add a rule. After five sessions you'll have documentation that writes itself and an architecture reference that meaningfully reduces rework.
 
 ---
 
 ## Stage 2: Active Development
 
-You're building steadily, the architecture is taking shape, and the cost of lost context between sessions is rising.
+You're building steadily, the architecture is taking shape, and you want to deepen the system now that you know what you need.
 
 ### Add
 
-**`/end-of-session` command**
-Automate the documentation. The three-document system (Reboot Context, Project Tracker, Tech Spec) becomes worth the setup once you're running multiple sessions per week.
-
-**Three session memory documents**
-- **Reboot Context** — the cold-start document. Dense, complete, written so Claude can restore full context from a single read.
-- **Project Tracker** — session log. What was done, what commits were made, what's open.
-- **Tech Spec** — the authoritative architecture document. Every endpoint, every table, every integration.
-
-These are written and updated automatically by `/end-of-session`. Once set up, they write themselves.
+**MCP servers**
+Now that you know which external tools you interact with regularly — GitHub, Jira, Notion, Slack — add their MCP servers. Claude can create issues, update tickets, fetch PR status, and search docs without you switching to a browser. This is where the "harness" becomes genuinely powerful.
 
 **Tuned `settings.local.json`**
 Build this up by approving commands as Claude asks. After a month of active development you'll have a comprehensive allow list that lets Claude operate autonomously on routine work.
