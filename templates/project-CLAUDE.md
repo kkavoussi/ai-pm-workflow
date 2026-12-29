@@ -56,7 +56,7 @@
 
 ---
 
-## Payroll / Domain Service Facts
+## Domain Service Facts
 
 > Optional section. Use for any service that has non-obvious behavior worth documenting.
 > Examples: a third-party API with unexpected pagination, a data model with a tricky constraint, a caching layer with side effects.
@@ -91,6 +91,28 @@
 | Package | Pinned Version | Reason |
 |---|---|---|
 | `[package-name]` | `[version]` | [Why this version — what breaks in newer versions] |
+
+---
+
+## AI Feature Design Rules
+
+> Include this section if the project has LLM-integrated features.
+> These rules are applied by Claude Code when building AI features.
+> See guides/ai-feature-design.md for the full framework and reasoning behind each rule.
+
+### LLM Call Design
+- One call, one job. Never combine two cognitively distinct tasks (extract and generate, classify and summarize) in a single prompt.
+- Include an explicit no-fabrication constraint in any prompt whose output will be shown to users as fact.
+- Set `max_tokens` deliberately — input and output share the context window. Size it based on expected output length, not arbitrarily.
+- Treat prompts as production code. Version-control them. Test changes with multiple samples before deploying — single-run comparisons are noise.
+- Specify the exact JSON schema in the prompt for structured outputs. Strip markdown code fences before parsing.
+
+### Data & Retrieval Architecture
+- Separate the indexing phase (building and storing the corpus) from the retrieval phase (using it). Different cadences, different triggers.
+- Structure corpus content with attribution before it reaches the model. Flat text blobs cause content bleed across sources.
+- Enrich queries with pre-extracted structured signals before the retrieval step — not just raw user input.
+- Use LLM-as-retriever when relevance requires contextual judgment that vector similarity alone cannot provide.
+- Design generation outputs to include attribution: what content was used and why. Store it alongside the rendered output.
 
 ---
 

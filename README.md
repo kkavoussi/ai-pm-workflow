@@ -1,8 +1,16 @@
 # AI PM Workflow
 
-A methodology and template library for product managers who use AI as an engineering co-pilot.
+A complete harness for product managers running software projects with AI as the engineering co-pilot.
 
-**The gap this fills:** Claude Code is a powerful tool, but without structure around it, every session starts cold. This repo provides the context architecture — the layered system of files, commands, and documents — that turns a fragmented session-by-session interaction into a continuous, context-aware development workflow.
+Claude Code gives you a capable AI partner in your terminal. This repo gives you the structure that makes it effective and reliable: a layered context architecture, session management commands, permission controls, MCP integrations with the tools your team already uses, and a staged framework that scales from first session to production-grade agent systems.
+
+**What this enables:**
+
+- Engineering sessions where Claude holds full project context, follows documented architecture rules, and delivers working code — without re-explaining the project every time
+- Automated session documentation — Claude writes the Tech Spec, session log, and next-session brief at the end of every session
+- Direct tool integrations via MCP — GitHub, Jira, Confluence, Figma, Slack — Claude can create issues, update tickets, comment on PRs, and reference design specs without leaving the terminal
+- A clear path from solo PM running a project to a team-scale development workflow
+- A framework for designing and operating AI agent features in the product itself
 
 ---
 
@@ -68,6 +76,7 @@ guides/
   installation.md         Installing Claude Code and setting up MCP servers
   staged-rollout.md       Five-stage guide from solo build to production agent system
   agent-design.md         Framework for designing production AI agent systems
+  ai-feature-design.md    Design principles for LLM-integrated features — call design, RAG architecture, decision checklist
 
 examples/
   sample-CLAUDE.md        What a mature project CLAUDE.md looks like after real development
@@ -132,13 +141,13 @@ Don't implement everything at once. The methodology scales with your project. Th
 
 | Stage | Context | What to add |
 |---|---|---|
-| 1 | Solo, week 1–4 | Global CLAUDE.md + project CLAUDE.md + start-session command |
-| 2 | Active development, month 1–3 | End-of-session command + three session documents + permissions tuning |
+| 1 | Solo, early stage | Global CLAUDE.md + project CLAUDE.md + start-session + end-of-session commands |
+| 2 | Active development | Three session documents + permissions tuning + MCP servers |
 | 3 | Pre-revenue / first users | Staging environment + ADRs + GitHub MCP + review hooks |
 | 4 | Team / multi-developer | Shared project CLAUDE.md + CI pipeline + branch strategy |
 | 5 | AI agent layer | Production agent design — tools, context engineering, evaluation, AgentOps |
 
-See [guides/staged-rollout.md](guides/staged-rollout.md) for the full breakdown of what to add at each stage and why.
+See [guides/staged-rollout.md](guides/staged-rollout.md) for the full breakdown of what to add at each stage and why. See [guides/ai-feature-design.md](guides/ai-feature-design.md) for the design principles that apply when building LLM-integrated features at any stage.
 
 ---
 
@@ -180,6 +189,8 @@ The session commands and CLAUDE.md templates reference specific tools (Railway, 
 - Add MCP servers for the tools your company has licensed — Confluence, Jira, Slack, Figma, GitHub all have MCP integrations
 - The CLAUDE.md architecture rules section is entirely project-specific — start with the template structure and populate it as you build
 
+**Ticket and backlog management:** If your team uses Jira or Linear, the Atlassian and Linear MCP servers let Claude create and prioritize tickets directly from your sessions. Claude can draft detailed issues from conversational notes, triage a backlog against project priorities, link commits to issues, and update ticket status as work progresses — all without leaving the terminal. See [guides/installation.md](guides/installation.md) for MCP server setup.
+
 The methodology transfers. The specific tool names don't.
 
 ---
@@ -192,7 +203,7 @@ The project CLAUDE.md starts small. It grows every time:
 - You make an architecture decision → you document it
 - A production bug reveals an implicit assumption → you make it explicit
 
-After six months on a real project, it becomes the most accurate architecture document you have — because it's written to prevent real mistakes, not to satisfy a documentation checklist. The `/end-of-session` command includes a step to check whether anything from the current session should be codified as a new rule.
+As the project progresses, it becomes the most accurate architecture document you have — because it's written to prevent real mistakes, not to satisfy a documentation checklist. The `/end-of-session` command includes a step to check whether anything from the current session should be codified as a new rule.
 
 ---
 
